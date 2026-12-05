@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algo — pseudo-code français</title>
+<meta name="description" content="Éditeur et interpréteur d’algorithmes en pseudo-code français, utilisable sur téléphone et sur ordinateur, même hors connexion.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262628" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Algo">
+<link rel="preload" href="fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/interpreter.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <button type="button" id="bMenu" aria-label="Mes algorithmes"><span class="ic" data-i="menu" aria-hidden="true"></span></button>
+  <h1>Algo</h1>
+  <button type="button" id="bRun" aria-label="Exécuter"><span class="ic" data-i="play" aria-hidden="true"></span></button>
+  <button type="button" id="bDbg" aria-label="Déboguer pas à pas"><span class="ic" data-i="bug" aria-hidden="true"></span></button>
+  <button type="button" id="bSave" aria-label="Enregistrer"><span class="ic" data-i="save" aria-hidden="true"></span></button>
+  <button type="button" id="bMore" aria-label="Plus d’actions" aria-haspopup="menu"><span class="ic" data-i="dots" aria-hidden="true"></span></button>
+</header>
+
+<main id="ed">
+  <div id="gut" aria-hidden="true"></div>
+  <div id="cw">
+    <div id="eline" hidden></div>
+    <pre id="hl" aria-hidden="true"></pre>
+    <textarea id="ta" aria-label="Éditeur de code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+  </div>
+</main>
+
+<div id="sugg" role="group" aria-label="Suggestions" hidden></div>
+<div id="keys" role="toolbar" aria-label="Touches rapides">
+  <button type="button" data-k="  " aria-label="Tabulation"><span class="ic" data-i="tab" aria-hidden="true"></span></button>
+  <button type="button" data-k="L" aria-label="Curseur à gauche"><span class="ic" data-i="back" aria-hidden="true"></span></button>
+  <button type="button" data-k="R" aria-label="Curseur à droite"><span class="ic" data-i="right" aria-hidden="true"></span></button>
+  <button type="button" data-k="&lt;-" aria-label="Flèche d’affectation">&lt;-</button>
+  <button type="button" data-k="&lt;" aria-label="Inférieur">&lt;</button>
+  <button type="button" data-k="&gt;" aria-label="Supérieur">&gt;</button>
+  <button type="button" data-k="-" aria-label="Moins">−</button>
+  <button type="button" data-k="=" aria-label="Égal">=</button>
+  <button type="button" data-k="+" aria-label="Plus">+</button>
+  <button type="button" data-k="/" aria-label="Barre oblique">/</button>
+  <button type="button" data-k="*" aria-label="Étoile">*</button>
+  <button type="button" data-k="," aria-label="Virgule">,</button>
+  <button type="button" data-k=";" aria-label="Point-virgule">;</button>
+  <button type="button" data-k="&quot;" aria-label="Guillemet">&quot;</button>
+  <button type="button" data-k="'" aria-label="Apostrophe">'</button>
+  <button type="button" data-k="(" aria-label="Parenthèse ouvrante">(</button>
+  <button type="button" data-k=")" aria-label="Parenthèse fermante">)</button>
+  <button type="button" data-k="[" aria-label="Crochet ouvrant">[</button>
+  <button type="button" data-k="]" aria-label="Crochet fermant">]</button>
+  <button type="button" data-k="^" aria-label="Puissance">^</button>
+  <button type="button" data-k=":" aria-label="Deux-points">:</button>
+</div>
+
+<div id="scrim" hidden></div>
+<aside id="drawer" aria-label="Mes algorithmes">
+  <div class="dh">
+    <button type="button" id="bSearch" aria-label="Rechercher"><span class="ic" data-i="search" aria-hidden="true"></span></button>
+    <input type="search" id="q" placeholder="Rechercher" aria-label="Rechercher un algorithme" hidden>
+    <span class="sp"></span>
+    <button type="button" id="bNew" aria-label="Nouvel algorithme"><span class="ic" data-i="plus" aria-hidden="true"></span></button>
+  </div>
+  <div id="list"></div>
+</aside>
+<div class="pop" id="pop" role="menu" hidden></div>
+
+<section class="ov" id="ex" aria-label="Exemples" hidden>
+  <div class="bar"><button type="button" id="exBack" aria-label="Retour"><span class="ic" data-i="back" aria-hidden="true"></span></button><h2>Exemples</h2></div>
+  <div class="body" id="exb"></div>
+</section>
+
+<section class="ov" id="con" aria-label="Console" hidden>
+  <div class="bar">
+    <button type="button" id="cClose" aria-label="Fermer la console"><span class="ic" data-i="back" aria-hidden="true"></span></button>
+    <h2>Console</h2>
+    <button type="button" id="cStop" aria-label="Arrêter"><span class="ic" data-i="stop" aria-hidden="true"></span></button>
+    <button type="button" id="cRe" aria-label="Relancer"><span class="ic" data-i="reload" aria-hidden="true"></span></button>
+  </div>
+  <div id="dbg" hidden>
+    <div id="dl"></div>
+    <pre id="dv"></pre>
+    <div class="bs2"><button type="button" class="btn" id="dNext">Pas à pas</button><button type="button" class="btn" id="dGo">Continuer</button></div>
+  </div>
+  <pre id="out" role="log" aria-live="polite"></pre>
+</section>
+
+<section class="ov" id="set" aria-label="Paramètres" hidden>
+  <div class="bar"><button type="button" id="setBack" aria-label="Retour"><span class="ic" data-i="back" aria-hidden="true"></span></button><h2>Paramètres</h2></div>
+  <div class="body" id="setb"></div>
+</section>
+
+<div id="dlgw" hidden><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"></div></div>
+
+<noscript><p class="nojs">Cette application nécessite JavaScript.</p></noscript>
+</body>
+</html>
