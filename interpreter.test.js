@@ -20,4 +20,5 @@ await t('base0','Algorithme b\nVariable\n  t: tableau[3] de entier\n  s: chaîne
 await t('sensible casse','Algorithme c\nVariable\n  Total: entier\nDébut\n  total <- 1\nFin',[],{cs:true});
 await t('sans defaut','Algorithme d\nVariable\n  a: entier\nDébut\n  ecrire(a)\nFin',[],{defaults:false});
 await t('avec defaut','Algorithme d\nVariable\n  a: entier\n  c: caractère\nDébut\n  ecrire(a, "[", c, "]")\nFin');
+await t('symboles','Algorithme s\nVariable\n  a, b: entier\nDébut\n  a <- 3\n  b <- 7 % 4\n  si a > 1 & b < 5 alors ecrire("et") finsi\n  si a = 0 || b = 3 alors ecrire(" ou") finsi\n  si !(a = 9) alors ecrire(" non") finsi\n  si a != 3 alors ecrire("ERR") finsi\n  // { } . | & ! restent permis dans les commentaires\n  ecrire(" {ok}.")\nFin');
 })()
