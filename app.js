@@ -15,7 +15,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('algo_set')||'{}'))}catch{/*
 const KW=/^(algorithme|variables?|constantes?|d[ée]but|fin|si|alors|sinon|finsi|tantque|faire|fintantque|pour|de|[àa]|pas|finpour|r[ée]p[ée]ter|selon|autre|finselon|et|ou|non|div|mod|vrai|faux|tableau|fonction|proc[ée]dure|finfonction|finproc[ée]dure|retourner|retourne|renvoyer|var|sortir|jusqua)$/i;
 const TY=/^(entier|r[ée]el|cha[iî]ne|caract[èe]re|bool[ée]en)$/i;
 const FN=/^([ée]crire|ecrireln|afficher|afficherln|lire|long|longueur|taille|racine|abs|ent|arrondi|plafond|tronc|puissance|al[ée]a|al[ée]atoire|sin|cos|tan|exp|ln|log|majuscule|minuscule|sous_?chaine|pos|position|concat|valeur|carac|chr|ascii|ord|min|max|pgcd|ppcm)$/i;
-function hl(t){const re=/(\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*)|(jusqu['’][àa])|("[^"\n]*"?|'[^'\n]*'?)|(\d+(?:\.\d+)?)|([A-Za-zÀ-ÿ_][\wÀ-ÿ]*)|(<-|<=|>=|<>|[-+*/^<>=])/g;let o='',i=0,m;
+function hl(t){const re=/(\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*)|(jusqu['’][àa])|("[^"\n]*"?|'[^'\n]*'?)|(\d+(?:\.\d+)?)|([A-Za-zÀ-ÿ_][\wÀ-ÿ]*)|(<-|<=|>=|<>|&&|\|\||[-+*/^<>=&|!%])/g;let o='',i=0,m;
 while((m=re.exec(t))){o+=esc(t.slice(i,m.index));i=re.lastIndex;let c;
 if(m[1])c='cm';else if(m[2])c='kw';else if(m[3])c='st';else if(m[4])c='nm';else if(m[5]){const w=m[5];c=KW.test(w)?'kw':TY.test(w)?'ty':FN.test(w)?'fn':null}else c='op';
 o+=c?`<span class="${c}">${esc(m[0])}</span>`:esc(m[0])}
@@ -43,9 +43,9 @@ if(S.aclose&&close){const rest=v.slice(p).trimStart().toLowerCase(),k=close.trim
 const done=close==='Fin'?/^\s*fin\s*$/im.test(v.slice(p)):rest.startsWith(k);
 if(!done){ins('\n'+ind+extra+'\n'+ind+close);const pos=p+1+ind.length+extra.length;ta.setSelectionRange(pos,pos);return}}
 ins('\n'+ind+extra)}
-const PAIRS={'(':')','[':']','"':'"',"'":"'"};
+const PAIRS={'(':')','[':']','{':'}','"':'"',"'":"'"};
 function pairIns(ch){if(!S.ap)return false;const p=ta.selectionStart,q=ta.selectionEnd,v=ta.value;
-if(')]"\''.includes(ch)&&p===q&&v[p]===ch){ta.setSelectionRange(p+1,p+1);return true}
+if(')]}"\''.includes(ch)&&p===q&&v[p]===ch){ta.setSelectionRange(p+1,p+1);return true}
 if(!PAIRS[ch])return false;
 if((ch==='"'||ch==="'")&&/[\wÀ-ÿ]/.test(v[p-1]||''))return false;
 const sel=v.slice(p,q);ins(ch+sel+PAIRS[ch]);ta.setSelectionRange(p+1,p+1+sel.length);return true}
