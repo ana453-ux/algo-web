@@ -54,7 +54,7 @@ if(c==='"'||c==="'"){let j=i+1,s='';while(j<n&&src[j]!==c&&src[j]!=='\n'){if(src
 if(src[j]!==c)er('chaîne non terminée',ln);add('str',s);i=j+1;continue}
 if((m=r.match(/^\d+(\.\d+)?/))){add('num',Number(m[0]),{real:!!m[1]});i+=m[0].length;continue}
 if((m=r.match(/^[A-Za-zÀ-ÿ_][\wÀ-ÿ]*/))){add('id',m[0]);i+=m[0].length;continue}
-if((m=r.match(/^(<-|<=|>=|<>|!=|:=|==|←|≤|≥|≠|[-+*/^%()[\],:<>=;])/))){const M={':=':'<-','←':'<-','==':'=','!=':'<>','≠':'<>','≤':'<=','≥':'>='};add('op',M[m[0]]||m[0]);i+=m[0].length;continue}
+if((m=r.match(/^(<-|<=|>=|<>|!=|:=|==|←|≤|≥|≠|&&|\|\||[&|!]|[-+*/^%()[\],:<>=;])/))){const M={':=':'<-','←':'<-','==':'=','!=':'<>','≠':'<>','≤':'<=','≥':'>='};const AL={'&&':'et','&':'et','||':'ou','|':'ou','!':'non'};if(AL[m[0]])add('id',AL[m[0]]);else add('op',M[m[0]]||m[0]);i+=m[0].length;continue}
 er(`caractère inattendu « ${c} »`,ln)}
 add('eof','');const o=[];
 for(let j=0;j<T.length;j++){const t=T[j],x=T[j+1];
