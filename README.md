@@ -67,7 +67,7 @@ Fin
 | Condition | `si (c) alors … sinon si (c) alors … sinon … finsi` |
 | Boucles | `tantque (c) faire … fintantque`, `pour i de 1 à n [pas p] faire … finpour`, `répéter … jusqu'à c`, `sortir` |
 | Choix multiple | `selon x` / `1, 2: …` / `autre: …` / `finselon` |
-| Opérateurs | `+ - * / ^ div mod`, `= <> < > <= >=`, `et ou non` |
+| Opérateurs | `+ - * / ^ div mod %`, `= <> != < > <= >=`, `et ou non` (ou `& && \| \|\| !`) |
 | Tableaux, chaînes | `t[i]`, `m[i][j]` ou `m[i, j]`, `s[i]` (indices à partir de 1) |
 | Fonctions | `Fonction f(a: entier, var b: réel): entier … retourner v … FinFonction` |
 | Procédures | `Procédure p(a: entier) … FinProcédure` (paramètres `var` passés par référence) |
