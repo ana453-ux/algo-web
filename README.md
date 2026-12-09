@@ -14,7 +14,10 @@ Reproduction web de l'application Android **Algo** (éditeur et interpréteur de
 - Tiroir d'algorithmes enregistrés dans le navigateur (`localStorage`) : recherche, nouveau, import d'un fichier texte, renommer, supprimer.
 - Menu ⋮ : défaire, refaire, copie, coller, effacer, trouver, remplacer, partager, exemples, aide, paramètres, envoyer à un ami.
 - **Console** fidèle à l'original : saisie en vert sur la ligne, réels affichés `4.0`, bouton stop, bouton relancer, séparateur et `[Fin de programme]`.
-- **Mode pas à pas** (icône insecte) : ligne en cours et valeur des variables.
+- **Débogueur** (icône insecte ou `Ctrl/Cmd + Maj + Entrée`) : écran « Debugger » comme dans l'original. Le code s'affiche en police monospace avec la ligne en cours surlignée en bleu, une barre de progression tourne pendant l'exécution, et la console affiche `>> Ligne N` à chaque arrêt. Trois boutons : instruction suivante, continuer jusqu'à la fin, arrêter ; l'icône de relance du bandeau s'active en fin d'exécution. Le réglage *Variables au débogage* (Paramètres → Console) affiche en plus la valeur des variables à chaque pas.
+- **Points d'arrêt** : touchez un numéro de ligne (éditeur ou débogueur) ou `F9` ; le numéro devient un pastille rouge. Dans le débogueur, *Continuer* s'arrête à chaque point d'arrêt.
+- **Table de trace** (menu ⋮ ou bouton du débogueur) : exécute l'algorithme et affiche un tableau « ligne × variables » avec les valeurs après chaque instruction. Les cellules modifiées sont mises en évidence, un filtre ne garde que les lignes qui changent une variable, et le bouton de copie produit un tableau collable dans un tableur (1000 étapes maximum).
+- **Partage par lien** (menu ⋮) : le code est compressé dans l'adresse (`#algo=…`). Aucun serveur n'est utilisé. À l'ouverture d'un lien, l'application demande confirmation et conserve votre code actuel s'il n'était pas enregistré.
 - **Paramètres** (menu ⋮), organisés comme dans l'original :
   - *Éditeur* : autocomplétion des mots-clés, indentation automatique, paires automatiques `()` `[]` `""` `''`, coloration, fermeture automatique (`début`→`Fin`, `si`→`finsi`, `tantque`→`fintantque`, `pour`→`finpour`, `selon`→`finselon`), liste des symboles sous l'éditeur, taille de police, thème.
   - *Console* : taille de police, retour à la ligne automatique.
