@@ -96,17 +96,39 @@
     <button type="button" id="cStop" aria-label="Arrêter"><span class="ic" data-i="stop" aria-hidden="true"></span></button>
     <button type="button" id="cRe" aria-label="Relancer"><span class="ic" data-i="reload" aria-hidden="true"></span></button>
   </div>
-  <div id="dbg" hidden>
-    <div id="dl"></div>
-    <pre id="dv"></pre>
-    <div class="bs2"><button type="button" class="btn" id="dNext">Pas à pas</button><button type="button" class="btn" id="dGo">Continuer</button></div>
-  </div>
   <pre id="out" role="log" aria-live="polite"></pre>
 </section>
 
 <section class="ov" id="set" aria-label="Paramètres" hidden>
   <div class="bar"><button type="button" id="setBack" aria-label="Retour"><span class="ic" data-i="back" aria-hidden="true"></span></button><h2>Paramètres</h2></div>
   <div class="body" id="setb"></div>
+</section>
+
+<section class="ov" id="dbgv" aria-label="Débogueur" hidden>
+  <div class="bar">
+    <button type="button" id="dBack" aria-label="Fermer le débogueur"><span class="ic" data-i="back" aria-hidden="true"></span></button>
+    <h2>Debugger</h2>
+    <button type="button" id="dTrace" aria-label="Table de trace"><span class="ic" data-i="table" aria-hidden="true"></span></button>
+    <button type="button" id="dStop" aria-label="Arrêter"><span class="ic" data-i="stop" aria-hidden="true"></span></button>
+    <button type="button" id="dRe" aria-label="Relancer"><span class="ic" data-i="reload" aria-hidden="true"></span></button>
+  </div>
+  <div id="dprog" class="off" aria-hidden="true"></div>
+  <div id="dcode"><div id="dgut" aria-hidden="true"></div><div id="dcw"><div id="dline" hidden></div><pre id="dpre"></pre></div></div>
+  <div class="dsep"></div>
+  <div id="dcon">
+    <pre id="dout" role="log" aria-live="polite"></pre>
+    <div class="dbtns">
+      <button type="button" class="dbtn" id="dStep" aria-label="Instruction suivante"><span class="ic" data-i="step" aria-hidden="true"></span></button>
+      <button type="button" class="dbtn" id="dGo" aria-label="Continuer jusqu’à la fin"><span class="ic" data-i="cont" aria-hidden="true"></span></button>
+      <button type="button" class="dbtn" id="dStop2" aria-label="Arrêter"><span class="ic" data-i="stop" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="ov" id="trace" aria-label="Table de trace" hidden>
+  <div class="bar"><button type="button" id="tBack" aria-label="Retour"><span class="ic" data-i="back" aria-hidden="true"></span></button><h2>Table de trace</h2><button type="button" id="tCopy" aria-label="Copier le tableau"><span class="ic" data-i="copy" aria-hidden="true"></span></button></div>
+  <label class="tfilter"><input type="checkbox" id="tChg" checked> Seulement les lignes qui modifient une variable</label>
+  <div class="body" id="tbox"></div>
 </section>
 
 <div id="dlgw" hidden><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"></div></div>
