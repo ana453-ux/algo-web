@@ -76,7 +76,7 @@ const nl=()=>{while(pk().t==='nl'||O(';'))p++};
 const eos=()=>pk().t==='nl'||pk().t==='eof'||O(';');
 function type(){if(acc('tableau')){const d=[];while(accO('[')){d.push(expr());expO(']')}exp('de');return{...type(),dims:d}}
 const t=nx();if(t.t!=='id'||!TYM[t.k])err('type inconnu',t);if(t.k==='chaine'&&K('de')){p++;acc('caracteres')}return{t:TYM[t.k]}}
-const secEnd=()=>['debut','fonction','procedure','variable','variables','constante','constantes'].some(K)||pk().t==='eof';
+const secEnd=()=>['debut','fonction','procedure','variable','variables','var','constante','constantes'].some(K)||pk().t==='eof';
 function decls(){const o=[];nl();while(!secEnd()){const ns=[];do{const t=nx();if(t.t!=='id')err('nom attendu',t);ns.push(LC(t.v))}while(accO(','));expO(':');const ty=type();for(const n of ns)o.push({n,ty});nl()}return o}
 function block(term){const b=[];for(;;){nl();if(pk().t==='eof'||term())break;b.push(stmt())}return b}
 function caseStart(){let d=0;for(let j=p;T[j].t!=='nl'&&T[j].t!=='eof';j++){const t=T[j];if(t.t==='op'){if(t.v==='('||t.v==='[')d++;else if(t.v===')'||t.v===']')d--;else if(t.v==='<-')return false;else if(t.v===':'&&!d)return true}}return false}
@@ -120,16 +120,16 @@ return e}
 function func(){const kind=nx().k,nm=nx();if(nm.t!=='id')err('nom attendu',nm);const params=[];
 if(accO('(')){while(!O(')')){const ref=K('var')||K('ref')?(p++,true):false,ns=[];do{ns.push(LC(nx().v))}while(accO(','));expO(':');const ty=type();for(const n of ns)params.push({n,ty,ref});if(!accO(',')&&!accO(';')&&!O(')'))err('« ) » attendu')}expO(')')}
 let ret=null;if(accO(':')||acc('retourne')||acc('retourner'))ret=type();
-nl();let vars=[];if(K('variable')||K('variables')){p++;vars=decls()}
+nl();let vars=[];if(K('variable')||K('variables')||K('var')){p++;vars=decls()}
 nl();exp('debut');const body=block(()=>K('finfonction')||K('finprocedure')||K('fin'));p++;return{kind,n:LC(nm.v),params,ret,vars,body,ln:nm.ln}}
 const prog={vars:[],consts:[],funcs:[],main:null};
 nl();if(acc('algorithme')&&pk().t==='id')p++;
 for(;;){nl();if(pk().t==='eof')break;
-if(K('variable')||K('variables')){p++;prog.vars.push(...decls())}
+if(K('variable')||K('variables')||K('var')){p++;prog.vars.push(...decls())}
 else if(K('constante')||K('constantes')){p++;nl();while(!secEnd()){const n=nx();let ty=null;if(accO(':'))ty=type();if(!accO('=')&&!accO('<-'))err('« = » attendu');prog.consts.push({n:LC(n.v),e:expr(),ty,ln:n.ln});nl()}}
 else if(K('fonction')||K('procedure'))prog.funcs.push(func());
 else if(K('algorithme')){p++;if(pk().t==='id')p++}
-else if(K('debut')){p++;prog.main=block(()=>K('fin'));exp('fin')}
+else if(K('debut')){prog.mainLn=pk().ln;p++;prog.main=block(()=>K('fin'));exp('fin')}
 else err('instruction inattendue en dehors du programme')}
 if(!prog.main)er('« Début » ou « Fin » manquant');return prog}
 /* ---- générateur ---- */
@@ -168,7 +168,7 @@ case'ret':return c+(s.e?`return ${cf&&cf.ret?`CO(${gx(s.e)},'${cf.ret.t}')`:gx(s
 case'if':return c+`if(${gx(s.c)}){${bl(s.a)}}${s.b?`else{${bl(s.b)}}`:''}`;
 case'while':return c+`while(${gx(s.c)}){${Y}${bl(s.b)}}`;
 case'rep':return c+`do{${Y}${bl(s.b)}}while(!(${gx(s.c)}));`;
-case'for':{const R=gx(s.v);return c+`{const e=N(${gx(s.z)}),s=N(${s.s?gx(s.s):1});${tw(s.v,gx(s.a))}while(s>0?N(${R})<=e:N(${R})>=e){${Y}${bl(s.b)}${tw(s.v,`ADD(${R},s)`)}}}`}
+case'for':{const R=gx(s.v);return c+`{const e=N(${gx(s.z)}),s=N(${s.s?gx(s.s):1});${tw(s.v,gx(s.a))}while(s>0?N(${R})<=e:N(${R})>=e){${Y}${bl(s.b)}${dbg?`await D(${s.ln},()=>(${snap()}));`:''}${tw(s.v,`ADD(${R},s)`)}}}`}
 case'sel':{const p=s.cs.map(k=>`if(${k.vals.map(v=>`EQ(M,${gx(v)})`).join('||')}){${bl(k.body)}}`).join('else ');
 return c+`{const M=${gx(s.e)};${p}${s.def?(p?'else':'')+`{${bl(s.def)}}`:''}}`}}}
 const vd=(v,t)=>{const init=t.dims?`MK([${t.dims.map(gx).join(',')}],()=>${dv(t.t)})`:dv(t.t);return init};
@@ -180,7 +180,7 @@ for(const f of prog.funcs){loc=new Map();cf=f;let pc='';
 for(const p of f.params){loc.set(p.n,{t:p.ty.t,dims:p.ty.dims||null,ref:p.ref,init:1});if(!p.ref&&!p.ty.dims)pc+=`$${p.n}=CO($${p.n},'${p.ty.t}');`}
 const lv=f.vars.map(v=>{const init=vd(v,v.ty);loc.set(v.n,{t:v.ty.t,dims:v.ty.dims||null,init:v.ty.dims?1:0});return `$${v.n}=${init}`});
 out+=`const F_${f.n}=async(${f.params.map(p=>'$'+p.n)})=>{let RV=${f.ret?dv(f.ret.t):'undefined'};${pc}${lv.length?`let ${lv};`:''}\n${bl(f.body)}\nreturn RV;};\n`}
-loc=null;cf=null;out+=`try{\n${bl(prog.main)}\n}catch(e){if(e&&typeof e.message==='string'&&!/^Ligne/.test(e.message))e.message='Ligne '+L+' : '+e.message;throw e}`;return out}
+loc=null;cf=null;out+=`try{\n${dbg?`await D(${prog.mainLn},()=>(${snap()}));\n`:''}${bl(prog.main)}\n${dbg?`await D(0,()=>(${snap()}));\n`:''}}catch(e){if(e&&typeof e.message==='string'&&!/^Ligne/.test(e.message))e.message='Ligne '+L+' : '+e.message;throw e}`;return out}
 function compile(src,dbg,O={}){return 'const {F,U,N,CO,G,SET,MK,EQ,ADD,SUB,MUL,DIV,IDIV,MOD,POW,NEG,NE,LT,GT,LE,GE,B,V,W,WL,R,D,Y}=RT;let C=0,L=0;\n'+gen(parse(lex(src),O),dbg,O)}
 const AF=Object.getPrototypeOf(async function(){}).constructor;
 return{compile,F,base:()=>BASE,exec:(code,io,o={})=>{BASE=o.base===0?0:1;return new AF('RT',code)({...RT,B,...io})}}})();
