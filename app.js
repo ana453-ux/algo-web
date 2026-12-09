@@ -1,18 +1,21 @@
 /* Algo — interface : éditeur, coloration, tiroir, menu, exemples, console, paramètres */
 const $=s=>document.querySelector(s);
 const IC={bug:"M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z",stop:"M6 6h12v12H6z",reload:"M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",imp:"M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z",menu:"M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z",play:"M8 5v14l11-7z",save:"M17 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z",dots:"M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z",back:"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",search:"M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",plus:"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",copy:"M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",chev:"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z",dot3:"M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"};
-Object.assign(IC,{tab:"M11.59 7.41L15.17 11H1v2h14.17l-3.58 3.59L13 18l6-6-6-6-1.41 1.41zM20 6v12h2V6h-2z",right:"M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",star:"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",code:"M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z",term:"M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",gear:"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"});
+Object.assign(IC,{table:"M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z",step:"M3 13a9 9 0 0 1 16-5.6V4h2v7h-7V9h3.6A7 7 0 0 0 5 13zM12 16.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z",cont:"M5 5h2.5v14H5zM10 5v14l11-7z",tab:"M11.59 7.41L15.17 11H1v2h14.17l-3.58 3.59L13 18l6-6-6-6-1.41 1.41zM20 6v12h2V6h-2z",right:"M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",star:"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",code:"M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z",term:"M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",gear:"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"});
 const ic=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor"><path d="${IC[n]}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
-const SD={fs:16,cfs:15,th:'auto',wrap:true,ac:true,ai:true,ap:true,hl:true,aclose:true,keys:true,cs:false,defaults:true,base:1};
+const SD={fs:16,cfs:15,th:'auto',wrap:true,ac:true,ai:true,ap:true,hl:true,aclose:true,keys:true,dbgvars:false,cs:false,defaults:true,base:1};
 let S={...SD},LH=21;
 try{Object.assign(S,JSON.parse(localStorage.getItem('algo_set')||'{}'))}catch{/* stockage indisponible */}
 
+const BP=new Set();
+const gutHtml=(n,cur)=>Array.from({length:n},(_,i)=>{const l=i+1;return BP.has(l)?`<span class="bp">${l}</span>`:cur===l?`<b class="cur">${l}</b>`:l}).join('\n');
+
 /* ---------- Coloration ---------- */
-const KW=/^(algorithme|variables?|constantes?|d[ée]but|fin|si|alors|sinon|finsi|tantque|faire|fintantque|pour|de|[àa]|pas|finpour|r[ée]p[ée]ter|selon|autre|finselon|et|ou|non|div|mod|vrai|faux|tableau|fonction|proc[ée]dure|finfonction|finproc[ée]dure|retourner|retourne|renvoyer|var|sortir|jusqua)$/i;
+const KW=/^(algorithme|variables?|constantes?|d[ée]but|fin|si|alors|sinon|finsi|tantque|faire|fintantque|pour|de|à|pas|finpour|r[ée]p[ée]ter|selon|autre|finselon|et|ou|non|div|mod|vrai|faux|tableau|fonction|proc[ée]dure|finfonction|finproc[ée]dure|retourner|retourne|renvoyer|var|sortir|jusqua)$/i;
 const TY=/^(entier|r[ée]el|cha[iî]ne|caract[èe]re|bool[ée]en)$/i;
 const FN=/^([ée]crire|ecrireln|afficher|afficherln|lire|long|longueur|taille|racine|abs|ent|arrondi|plafond|tronc|puissance|al[ée]a|al[ée]atoire|sin|cos|tan|exp|ln|log|majuscule|minuscule|sous_?chaine|pos|position|concat|valeur|carac|chr|ascii|ord|min|max|pgcd|ppcm)$/i;
 function hl(t){const re=/(\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*)|(jusqu['’][àa])|("[^"\n]*"?|'[^'\n]*'?)|(\d+(?:\.\d+)?)|([A-Za-zÀ-ÿ_][\wÀ-ÿ]*)|(<-|<=|>=|<>|&&|\|\||[-+*/^<>=&|!%])/g;let o='',i=0,m;
@@ -26,9 +29,9 @@ const ta=$('#ta');
 const TPL='Algorithme nom\n\nVariable\n  a: Réel\nDébut\n  \nFin\n';
 const CARRE='Algorithme carré\n\nVariable\n  a: Réel\n  carré: Réel\nDébut\n  Afficher("Entrez un nombre: ")\n  lire(a)\n  carré <- (a^2)\n  afficher("Le carré est: ", carré)\nFin\n';
 let hist=[],hi=-1,dirty=false,cur=null,tmr;
-function render(){const v=ta.value;$('#hl').innerHTML=S.hl?hl(v):esc(v)+'\n';$('#gut').textContent=Array.from({length:v.split('\n').length+1},(_,i)=>i+1).join('\n')}
+function render(){const v=ta.value;$('#hl').innerHTML=S.hl?hl(v):esc(v)+'\n';$('#gut').innerHTML=gutHtml(v.split('\n').length+1)}
 function snap(){if(hist[hi]!==ta.value){hist=hist.slice(0,hi+1);hist.push(ta.value);hi=hist.length-1}}
-function setCode(v,reset){ta.value=v;render();if(reset){hist=[v];hi=0;dirty=false}else{snap();dirty=true}updSave()}
+function setCode(v,reset){if(reset)BP.clear();ta.value=v;render();if(reset){hist=[v];hi=0;dirty=false}else{snap();dirty=true}updSave()}
 function updSave(){$('#bSave').style.opacity=dirty?1:.4}
 ta.addEventListener('input',()=>{clearErr();render();suggest();dirty=true;updSave();clearTimeout(tmr);tmr=setTimeout(snap,500);caretVisible()});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();newline()}});
@@ -142,32 +145,60 @@ cur=algos[0].id;setCode(algos[0].code,true);
 
 /* ---------- Console, débogage, paramètres, import, exemples ---------- */
 let RUN=null,LAST=null;
-function stopRun(silent){const r=RUN;if(r){r.stop=true;r.silent=!!silent;RUN=null;if(r.rej)r.rej('STOP');if(r.step)r.step()}$('#cStop').style.opacity=.3}
-async function run(code,dbg){clearErr();stopRun(true);LAST=[code,dbg];const me=RUN={stop:false,debug:!!dbg};
-const o=$('#out');$('#con').hidden=false;o.textContent='';$('#dbg').hidden=!dbg;$('#cStop').style.opacity=1;
-const lines=code.split('\n');
-const put=(s,c)=>{if(!s)return;const e=document.createElement('span');if(c)e.className=c;e.textContent=s;o.appendChild(e);o.scrollTop=o.scrollHeight};
-const chk=()=>{if(me.stop)throw 'STOP'};
-const io={W:(...a)=>{chk();put(a.map(ALG.F).join(''))},WL:(...a)=>{chk();put(a.map(ALG.F).join('')+'\n')},
-Y:async()=>{chk();await new Promise(r=>setTimeout(r))},
-R:ty=>new Promise((res,rej)=>{chk();me.rej=rej;const i=document.createElement('input');i.className='inl';i.style.width='2ch';i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.spellcheck=false;o.appendChild(i);i.focus();
+function stopRun(silent){const r=RUN;if(r){r.stop=true;r.silent=!!silent;RUN=null;if(r.rej)r.rej('STOP')}$('#cStop').style.opacity=.3}
+/* Saisie sur la ligne (commune à la console et au débogueur) */
+function inlineInput(o,ty,me){return new Promise((res,rej)=>{me.rej=rej;const i=document.createElement('input');i.className='inl';i.style.width='2ch';i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('aria-label','Saisie');i.spellcheck=false;o.appendChild(i);i.focus();
 i.oninput=()=>{i.style.width=Math.max(2,i.value.length+1)+'ch'};
 i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value;
 if((ty==='i'&&!/^\s*[-+]?\d+\s*$/.test(v))||(ty==='r'&&!/^\s*[-+]?(\d+[.,]?\d*|[.,]\d+)\s*$/.test(v))){toast(ty==='i'?'Entier attendu':'Nombre attendu');return}
-const s=document.createElement('span');s.className='usr';s.textContent=v+'\n';i.replaceWith(s);me.rej=null;res(v)}})};
-io.D=(ln,snap)=>{chk();if(!me.debug)return;return new Promise(res=>{$('#dl').textContent='Ligne '+ln+' : '+(lines[ln-1]||'').trim();
-$('#dv').textContent=Object.entries(snap()).map(([k,v])=>k+' = '+(Array.isArray(v)?'['+v.slice(ALG.base()).map(ALG.F).join(', ')+']':ALG.F(v))).join('\n');me.step=res})};
-try{await ALG.exec(ALG.compile(code,!!dbg,{cs:S.cs,defaults:S.defaults}),io,{base:S.base})}
-catch(e){if(e!=='STOP'){let m=e instanceof SyntaxError?'Erreur interne : '+e.message:e.message;m=m.replace(/\$(\S+) is not defined/,'variable « $1 » non déclarée');m=m.replace(/Maximum call stack size exceeded/,'dépassement de pile (récursion infinie ?)');const mm=m.match(/^Ligne (\d+)/);if(mm)markErr(+mm[1]);put((o.textContent===''||o.textContent.endsWith('\n')?'':'\n')+(/^Ligne/.test(m)?m:'Erreur : '+m),'err')}}
+const s=document.createElement('span');s.className='usr';s.textContent=v+'\n';i.replaceWith(s);me.rej=null;res(v)}})}
+function errMsg(e){let m=e instanceof SyntaxError?'Erreur interne : '+e.message:e.message;
+m=m.replace(/\$(\S+) is not defined/,'variable « $1 » non déclarée').replace(/Maximum call stack size exceeded/,'dépassement de pile (récursion infinie ?)');
+const mm=m.match(/^Ligne (\d+)/);if(mm)markErr(+mm[1]);return /^Ligne/.test(m)?m:'Erreur : '+m}
+function makeIO(me,o){const put=(s,c)=>{if(!s)return;const e=document.createElement('span');if(c)e.className=c;e.textContent=s;o.appendChild(e);o.scrollTop=o.scrollHeight};
+const chk=()=>{if(me.stop)throw 'STOP'};
+return{put,chk,io:{W:(...a)=>{chk();put(a.map(ALG.F).join(''))},WL:(...a)=>{chk();put(a.map(ALG.F).join('')+'\n')},
+Y:async()=>{chk();await new Promise(r=>setTimeout(r))},R:ty=>{chk();return inlineInput(o,ty,me)}}}}
+const compileOpts=()=>({cs:S.cs,defaults:S.defaults});
+async function run(code){clearErr();stopRun(true);LAST=code;const me=RUN={stop:false},o=$('#out');
+$('#con').hidden=false;o.textContent='';$('#cStop').style.opacity=1;
+const{put,io}=makeIO(me,o);
+try{await ALG.exec(ALG.compile(code,false,compileOpts()),io,{base:S.base})}
+catch(e){if(e!=='STOP')put((o.textContent===''||o.textContent.endsWith('\n')?'':'\n')+errMsg(e),'err')}
 if(me.silent)return;
 const t=o.textContent;put((t===''||t.endsWith('\n')?'':'\n')+'\n---------------\n[Fin de programme]\n');
-if(RUN===me)RUN=null;$('#cStop').style.opacity=.3;$('#dv').textContent=''}
+if(RUN===me)RUN=null;$('#cStop').style.opacity=.3}
 $('#cStop').onclick=()=>stopRun(false);
-$('#cRe').onclick=()=>{if(LAST)run(...LAST)};
+$('#cRe').onclick=()=>{if(LAST!=null)run(LAST)};
 $('#cClose').onclick=()=>{stopRun(true);$('#con').hidden=true};
-$('#dNext').onclick=()=>{const r=RUN&&RUN.step;if(r){RUN.step=null;r()}};
-$('#dGo').onclick=()=>{if(RUN){RUN.debug=false;const r=RUN.step;if(r){RUN.step=null;r()}}};
-$('#bDbg').onclick=()=>run(ta.value,true);
+
+/* ---------- Débogueur (pas à pas) ---------- */
+let DRUN=null,DCODE='',dCur=0;const DLH=21;
+function dGut(cur){$('#dgut').innerHTML=gutHtml(DCODE.split('\n').length+1,cur)}
+function dMark(ln){const l=$('#dline');dCur=ln;dGut(ln);if(!ln){l.hidden=true;return}
+l.hidden=false;l.style.top=(ln-1)*DLH+'px';
+const box=$('#dcode'),y=(ln-1)*DLH;if(y<box.scrollTop||y+DLH>box.scrollTop+box.clientHeight)box.scrollTop=Math.max(0,y-2*DLH)}
+function dBtns(paused,running){$('#dStep').disabled=$('#dGo').disabled=!paused;$('#dStop').disabled=$('#dStop2').disabled=!running;$('#dRe').disabled=running}
+function stopDebug(silent){const r=DRUN;if(r){r.stop=true;r.silent=!!silent;DRUN=null;if(r.rej)r.rej('STOP');if(r.step)r.step()}}
+async function debugRun(code,mode='step'){clearErr();stopDebug(true);DCODE=code;TR={cols:[],rows:[],cut:false};trFirst=true;const me=DRUN={stop:false,mode},o=$('#dout');
+$('#dbgv').hidden=false;o.textContent='';$('#dpre').innerHTML=S.hl?hl(code):esc(code)+'\n';dMark(0);$('#dprog').classList.remove('off');dBtns(false,true);
+const{put,chk,io}=makeIO(me,o);
+io.D=(ln,snap)=>{chk();traceRec(ln,snap);if(ln===0||me.mode==='trace')return;
+if(me.mode==='run'){if(!BP.has(ln))return;me.mode='step'}
+dMark(ln);put('>> Ligne '+ln+'\n');
+if(S.dbgvars){const t=Object.entries(snap()).map(([k,v])=>k+' = '+fmtV(v)).join('   ');if(t)put(t+'\n','dv')}
+dBtns(true,true);return new Promise(res=>{me.step=res})};
+try{await ALG.exec(ALG.compile(code,true,compileOpts()),io,{base:S.base})}
+catch(e){if(e!=='STOP')put((o.textContent===''||o.textContent.endsWith('\n')?'':'\n')+errMsg(e),'err')}
+if(me.silent)return;
+dMark(0);$('#dprog').classList.add('off');dBtns(false,false);if(DRUN===me)DRUN=null;if(mode==='trace')openTrace()}
+$('#dStep').onclick=()=>{const r=DRUN&&DRUN.step;if(r){DRUN.step=null;dBtns(false,true);r()}};
+$('#dGo').onclick=()=>{if(!DRUN)return;DRUN.mode='run';dMark(0);const r=DRUN.step;if(r){DRUN.step=null;dBtns(false,true);r()}};
+$('#dStop').onclick=()=>stopDebug(false);
+$('#dStop2').onclick=()=>stopDebug(false);
+$('#dRe').onclick=()=>debugRun(DCODE);
+$('#dBack').onclick=()=>{stopDebug(true);$('#dbgv').hidden=true};
+$('#bDbg').onclick=()=>debugRun(ta.value);
 /* paramètres */
 const fsSt=document.createElement('style');document.head.appendChild(fsSt);
 function applyS(){LH=Math.round(S.fs*1.31);
@@ -189,7 +220,8 @@ const SEC=[
 ['th','sel','Thème',null,['auto','clair','sombre'],'']]},
 {ic:'term',t:'Console',items:[
 ['cfs','sel','Taille de police',null,[12,14,15,16,18,20],' sp'],
-['wrap','sw','Retour à la ligne','Retour à la ligne automatique en cas de dépassement du texte']]},
+['wrap','sw','Retour à la ligne','Retour à la ligne automatique en cas de dépassement du texte'],
+['dbgvars','sw','Variables au débogage','Afficher la valeur des variables à chaque pas du débogueur']]},
 {ic:'gear',t:'Compilateur',items:[
 ['cs','sw','Sensible aux majuscules et minuscules','Y a-t-il une différence entre les minuscules et les majuscules lorsque vous déclarez une variable'],
 ['defaults','sw','Utiliser les valeurs par défaut','Initialisez vos variables avec les valeurs par défaut : entier par 0, réel par 0.0, caractère par \' \', booléen par faux et chaîne de caractères par " ".'],
@@ -222,6 +254,9 @@ Entrée/sortie : lire(x)  ecrire(a, " ", b)  afficher(...)  ecrireln(...)
 Opérateurs : + - * / ^ div mod, = <> < > <= >=, et ou non
 Fonctions : long, racine, abs, ent, arrondi, puissance, sin, cos, tan, exp, ln, log, aléa, majuscule, minuscule, sous_chaine, pos, valeur, carac, ascii, min, max, pgcd
 Indices à partir de 1 pour tableaux et chaînes.
+
+Points d'arrêt : touchez un numéro de ligne (ou F9), puis « Continuer » dans le débogueur.
+Table de trace et partage par lien : menu ⋮.
 
 Raccourcis (ordinateur) : Ctrl+Entrée exécuter, Ctrl+Maj+Entrée déboguer, Ctrl+S enregistrer, Ctrl+Z / Ctrl+Y annuler / refaire, Ctrl+F chercher, Tab indenter, Échap fermer.
 
@@ -273,6 +308,8 @@ document.addEventListener('keydown',e=>{
 const m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),inDlg=!$('#dlgw').hidden;
 if(e.key==='Escape'){
 if(inDlg&&dlgCancel)dlgCancel();
+else if(!$('#trace').hidden)$('#tBack').click();
+else if(!$('#dbgv').hidden)$('#dBack').click();
 else if(!$('#con').hidden)$('#cClose').click();
 else if(!$('#set').hidden)$('#setBack').click();
 else if(!$('#ex').hidden)$('#exBack').click();
@@ -280,11 +317,12 @@ else closeDrawer();
 return}
 if(inDlg)return;
 const inEd=document.activeElement===ta||document.activeElement===document.body;
-if(m&&e.key==='Enter'){e.preventDefault();run(ta.value,e.shiftKey)}
+if(m&&e.key==='Enter'){e.preventDefault();(e.shiftKey?debugRun:run)(ta.value)}
 else if(m&&k==='s'){e.preventDefault();save()}
 else if(m&&k==='z'&&inEd){e.preventDefault();e.shiftKey?redo():undo()}
 else if(m&&k==='y'&&inEd){e.preventDefault();redo()}
 else if(m&&k==='f'){e.preventDefault();ITEMS.find(x=>x[0]==='Trouver du texte')[1]()}
+else if(e.key==='F9'){e.preventDefault();toggleBP(ta.value.slice(0,ta.selectionStart).split('\n').length)}
 else if(e.key==='Tab'&&document.activeElement===ta&&!e.shiftKey){e.preventDefault();ins('  ')}});
 
 /* ---------- Ligne en erreur ---------- */
@@ -312,3 +350,58 @@ ITEMS.push(['Exporter les algorithmes',exportAll],['Importer une sauvegarde',()=
 /* ---------- Hors-ligne (service worker) ---------- */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- Points d'arrêt ---------- */
+function toggleBP(ln){if(!(ln>=1))return;if(BP.has(ln))BP.delete(ln);else BP.add(ln);render();if(!$('#dbgv').hidden)dGut(dCur)}
+function lineAt(el,e,lh){return Math.floor((e.clientY-el.getBoundingClientRect().top)/lh)+1}
+$('#gut').addEventListener('click',e=>{const n=lineAt($('#gut'),e,LH);if(n<=ta.value.split('\n').length)toggleBP(n)});
+$('#dgut').addEventListener('click',e=>{const n=lineAt($('#dgut'),e,DLH);if(n<=DCODE.split('\n').length)toggleBP(n)});
+
+/* ---------- Table de trace ---------- */
+let TR={cols:[],rows:[],cut:false},trFirst=true,trView=[];
+const fmtV=v=>Array.isArray(v)?'['+v.slice(ALG.base()).map(fmtV).join(', ')+']':ALG.F(v);
+let trPrev=0;
+function traceRec(ln,snap){if(TR.rows.length>=1000){TR.cut=true;return}
+const s=snap(),keys=Object.keys(s);for(const k of keys)if(!TR.cols.includes(k))TR.cols.push(k);
+const v=Object.fromEntries(keys.map(k=>[k,fmtV(s[k])]));
+if(trFirst){TR.rows.push({ln:'Initial',v});trFirst=false}else TR.rows.push({ln:trPrev,v});
+trPrev=ln}
+function renderTrace(){const only=$('#tChg').checked;let rows=TR.rows;
+if(only){let prev=null;rows=rows.filter(r=>{const k=TR.cols.map(c=>r.v[c]??'').join('\u0001'),keep=prev===null||k!==prev;prev=k;return keep})}
+trView=rows;const box=$('#tbox');box.textContent='';
+if(!rows.length){box.innerHTML='<p class="note">Aucune donnée : lancez le débogueur ou « Table de trace » dans le menu ⋮.</p>';return}
+const t=document.createElement('table'),hd=t.createTHead().insertRow();
+for(const c of ['Ligne',...TR.cols]){const th=document.createElement('th');th.scope='col';th.textContent=c;hd.appendChild(th)}
+const tb=t.createTBody();let prev=null;
+for(const r of rows){const tr=tb.insertRow(),td=tr.insertCell();td.className='ln';td.textContent=r.ln;
+for(const c of TR.cols){const x=tr.insertCell(),val=r.v[c]??'';x.textContent=val;if(prev&&prev[c]!==val)x.className='chg'}prev=r.v}
+box.appendChild(t);
+if(TR.cut){const p=document.createElement('p');p.className='note';p.textContent='Tableau limité aux 1000 premières étapes.';box.appendChild(p)}}
+function openTrace(){renderTrace();$('#trace').hidden=false}
+$('#tChg').onchange=renderTrace;
+$('#tBack').onclick=()=>{$('#trace').hidden=true};
+$('#dTrace').onclick=openTrace;
+$('#tCopy').onclick=()=>copyTxt([['Ligne',...TR.cols].join('\t'),...trView.map(r=>[r.ln,...TR.cols.map(c=>r.v[c]??'')].join('\t'))].join('\n'));
+const traceRun=()=>debugRun(ta.value,'trace');
+
+/* ---------- Partage par lien ---------- */
+const b64u={enc:u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+dec:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+async function packCode(code){const raw=new TextEncoder().encode(code);
+if(typeof CompressionStream==='function'){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());if(z.length<raw.length)return 'z.'+b64u.enc(z)}catch{/* repli sans compression */}}
+return 'u.'+b64u.enc(raw)}
+async function unpackCode(p){const d=b64u.dec(p.slice(2));
+if(p.startsWith('u.'))return new TextDecoder().decode(d);
+if(p.startsWith('z.'))return new TextDecoder().decode(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+throw Error('format inconnu')}
+async function shareLink(){const url=location.href.split('#')[0]+'#algo='+await packCode(ta.value);
+if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:'Algo',url})}catch(e){if(e.name!=='AbortError')copyTxt(url)}}
+else{await copyTxt(url);toast('Lien copié ('+url.length+' caractères)')}}
+async function openShared(){const m=location.hash.match(/^#algo=(.+)$/);if(!m)return;
+try{history.replaceState(null,'',location.href.split('#')[0])}catch{/* ignoré */}
+let code;try{code=await unpackCode(m[1]);if(code.length>200000)throw Error('trop long')}catch{toast('Lien invalide');return}
+const lines=code.split('\n'),r=await dlg('Algorithme reçu',[],['Ignorer','Ouvrir'],lines.slice(0,8).join('\n')+(lines.length>8?'\n…':''));
+if(r.b!==1)return;if(dirty)save();cur=null;setCode(code,true);save();toast('Algorithme ouvert')}
+addEventListener('hashchange',openShared);
+{const at=ITEMS.findIndex(x=>x[0]==='Partagez le code');ITEMS.splice(at+1,0,['Partager par lien',shareLink],['Table de trace',traceRun])}
+openShared();
