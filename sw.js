@@ -1,5 +1,5 @@
 /* Service worker : fonctionnement hors-ligne (cache de l'application, mise à jour en arrière-plan) */
-const CACHE = 'algo-v4';
+const CACHE = 'algo-v6';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/interpreter.js', 'js/app.js', 'manifest.json',
   'fonts/roboto-latin-400-normal.woff2', 'fonts/roboto-latin-500-normal.woff2', 'fonts/roboto-latin-ext-400-normal.woff2',
   'fonts/roboto-latin-ext-500-normal.woff2', 'fonts/roboto-mono-latin-400-normal.woff2', 'fonts/roboto-mono-latin-ext-400-normal.woff2',
